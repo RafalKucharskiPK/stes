@@ -158,6 +158,9 @@ def get_origin(i):
     elif i == 50:
         return 'Niepolomice'
 
+def sanitize(name):
+    return name.replace(' ', '_').replace('/', '').replace('(', '').replace(')', '').replace('.', '').replace(',', '')
+
 def main():
     cnt = 0
     budynki_mieszkalne = [
@@ -241,6 +244,9 @@ def main():
         print(s)
         print('smin: ', smin, ' ,smax: ', smax)
         print(sn)
+        with open(os.path.join('detailed_results', '%s.csv' % sanitize(row['Podkryterium - Obiekt'])), 'w') as f:
+            for k, v in sorted(sn.items(), key=lambda item: item[1]):
+                f.write('%s,%s,%s\n' % (get_origin(k[0]), 'W%dW%dW%d' % (k[0], k[1], k[2]), str(v)))
         print('------------------------------------')
         wmean_num += weight*sn
         wmean_denom += weight

@@ -15,12 +15,12 @@ index_to_origin = [None, 'Skawina', 'Południe', 'Łagiewniki', 'Tuchowska', 'Bl
 
 legend = [index_to_origin[e] for e in [1, 2, 3, 4, 5, 7, 8]]
 
-def visualize(criterion):
+def visualize(criterion, data_subpath='results'):
     x = []
     y = []
     z = []
     i = 0 
-    with open(os.path.join('results', '%s.csv') % criterion, 'r') as f:
+    with open(os.path.join(data_subpath, '%s.csv') % criterion, 'r') as f:
         for line in f:
             x.append(i)
             arr = line.strip().split(',')
@@ -119,6 +119,9 @@ def collisions():
     plt.show()
 
 def main():
+    
+    for filename in os.listdir('detailed_results'):
+        visualize(filename[:-4], data_subpath='detailed_results')
     collisions()
     compare_waps()
     visualize('sumarycznie')
